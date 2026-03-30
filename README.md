@@ -7,7 +7,7 @@
 
 <p align="center">
   <a href="https://github.com/msaad00/agent-bom/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/msaad00/agent-bom/ci.yml?branch=main&style=flat&label=Build" alt="Build"></a>
-  <a href="https://pypi.org/project/agent-bom/"><img src="https://img.shields.io/pypi/v/agent-bom?style=flat&label=Latest%20version" alt="PyPI"></a>
+  <a href="https://pypi.org/project/agent-bom/"><img src="https://img.shields.io/pypi/v/agent-bom?style=flat&label=Latest%20version&cacheSeconds=300" alt="PyPI"></a>
   <a href="https://hub.docker.com/r/agentbom/agent-bom"><img src="https://img.shields.io/docker/pulls/agentbom/agent-bom?style=flat&label=Docker%20pulls" alt="Docker"></a>
   <a href="https://github.com/msaad00/agent-bom/blob/main/LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-blue?style=flat" alt="License"></a>
   <a href="https://securityscorecards.dev/viewer/?uri=github.com/msaad00/agent-bom"><img src="https://img.shields.io/ossf-scorecard/github.com/msaad00/agent-bom?style=flat&label=OpenSSF%20scorecard" alt="OpenSSF Scorecard"></a>
@@ -61,12 +61,15 @@ agent-bom graph report.json                # Blast radius graph / graph HTML inp
 agent-bom proxy "npx @mcp/server-fs /ws"   # MCP security proxy
 agent-bom secrets src/                  # Hardcoded secrets + PII
 agent-bom verify requests@2.33.0        # Package integrity verification
-agent-bom serve                         # API + Next.js dashboard
+agent-bom serve                         # API + dashboard UI
 ```
 
 </details>
 
 ---
+
+<details>
+<summary><b>Why it is different: context and blast radius</b></summary>
 
 ## How it works
 
@@ -105,9 +108,10 @@ flowchart LR
 
 Blast radius is **CWE-aware**: an RCE (CWE-94) shows full credential exposure, a DoS (CWE-400) does not. Impact categories: code-execution, credential-access, file-access, injection, ssrf, data-leak, availability, client-side.
 
----
+</details>
 
-## What it scans
+<details>
+<summary><b>What it scans</b></summary>
 
 | Source | Details |
 |--------|---------|
@@ -126,7 +130,10 @@ Blast radius is **CWE-aware**: an RCE (CWE-94) shows full credential exposure, a
 
 **Read-only. Agentless. No secrets leave your machine.**
 
----
+</details>
+
+<details>
+<summary><b>Runtime protection and compliance</b></summary>
 
 ## Runtime protection
 
@@ -167,7 +174,27 @@ Every finding is tagged with mapped framework controls:
 | EU AI Act | 6 articles |
 | CMMC 2.0 Level 2 | 17 practices |
 
----
+</details>
+
+<details>
+<summary><b>Core commands</b></summary>
+
+| Surface | Command | Best for |
+|---------|---------|----------|
+| Agents | `agent-bom agents` | Discover local AI agents and MCP servers |
+| Mesh | `agent-bom mesh --project .` | Show the live agent / MCP topology |
+| Skills | `agent-bom skills scan .` | Scan CLAUDE.md, AGENTS.md, .cursorrules, skills/* |
+| Package gate | `agent-bom check flask@2.0.0 --ecosystem pypi` | Pre-install CVE check |
+| Container image | `agent-bom image nginx:latest` | OCI image scanning |
+| IaC | `agent-bom iac Dockerfile k8s/ infra/main.tf` | Dockerfile, Terraform, Helm, Kubernetes |
+| Secrets | `agent-bom secrets src/` | Hardcoded credentials + PII |
+| Runtime proxy | `agent-bom proxy "npx @mcp/server-fs /ws"` | MCP traffic enforcement |
+| API + dashboard | `agent-bom serve` | Fleet visibility and audit export |
+
+</details>
+
+<details>
+<summary><b>Outputs, CI/CD, and deployment</b></summary>
 
 ## Install & deploy
 
@@ -184,7 +211,7 @@ docker run --rm agentbom/agent-bom agents    # Docker
 | MCP Server | `agent-bom mcp server` | Claude, Cursor, Codex, Windsurf, Cortex |
 | Runtime proxy | `agent-bom proxy` | MCP traffic enforcement |
 | Shield SDK | `from agent_bom.shield import Shield` | In-process protection |
-| Dashboard | `agent-bom serve` | API + Next.js UI (20 pages) |
+| Dashboard | `agent-bom serve` | API + dashboard UI |
 
 ### CI/CD in 60 seconds
 
@@ -274,7 +301,10 @@ JSON, SARIF, CycloneDX 1.6 (with ML BOM), SPDX 3.0, HTML, Graph JSON, Graph HTML
 
 </details>
 
----
+</details>
+
+<details>
+<summary><b>MCP server, trust, and transparency</b></summary>
 
 ## MCP server
 
@@ -308,7 +338,10 @@ Also on [Glama](https://glama.ai/mcp/servers/@msaad00/agent-bom), [Smithery](int
 
 No source code, config contents, or credential values are sent. No telemetry or analytics. [Sigstore-signed](docs/PERMISSIONS.md) releases. See [SECURITY_ARCHITECTURE.md](docs/SECURITY_ARCHITECTURE.md) and [PERMISSIONS.md](docs/PERMISSIONS.md) for the full trust model.
 
----
+</details>
+
+<details>
+<summary><b>Contributing</b></summary>
 
 ## Contributing
 
@@ -319,6 +352,8 @@ pytest && ruff check src/
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) | [SECURITY.md](SECURITY.md) | [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
+
+</details>
 
 ---
 
